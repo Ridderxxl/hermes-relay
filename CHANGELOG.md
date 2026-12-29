@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- Experimental shared browser controls and review-before-send task drafts for a user-configured noVNC server.
+
 ## [Android 1.19.0] - 2026-10-20
 
 ### Added
