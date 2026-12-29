@@ -3209,6 +3209,18 @@ fun ChatScreen(
                                 expanded = showOverflowMenu,
                                 onDismissRequest = { showOverflowMenu = false },
                             ) {
+                                if (!supervised) {
+                                    SharedBrowserMenu(currentSessionId) { draft ->
+                                        if (editingMessage == null && inputText.isBlank() &&
+                                            pendingAttachments.isEmpty() && quotedMessage == null && draft.length <= charLimit
+                                        ) {
+                                            inputText = draft
+                                            true
+                                        } else {
+                                            false
+                                        }
+                                    }
+                                }
                                 currentSessionId?.takeIf { !supervised && it.isNotBlank() }?.let { sessionId ->
                                     DropdownMenuItem(
                                         text = { Text(copySessionIdLabel) },
